@@ -57,4 +57,95 @@ public class AddressBookManager {
             .filter(contact -> contact.getState().equalsIgnoreCase(state))
             .collect(Collectors.toList());
     }
+
+    public Map<String, List<Contact>> getPersonsByCity() {
+        return addressBooks.values().stream()
+            .flatMap(book -> book.getContacts().stream())
+            .collect(Collectors.groupingBy(Contact::getCity));
+    }
+
+    public Map<String, List<Contact>> getPersonsByState() {
+        return addressBooks.values().stream()
+            .flatMap(book -> book.getContacts().stream())
+            .collect(Collectors.groupingBy(Contact::getState));
+    }
+
+    public void displayPersonsByCity() {
+        Map<String, List<Contact>> cityMap = getPersonsByCity();
+        
+        if (cityMap.isEmpty()) {
+            System.out.println("No contacts found!");
+        } else {
+            System.out.println("\n=== Persons Grouped by City ===");
+            cityMap.forEach((city, contacts) -> {
+                System.out.println("\nCity: " + city);
+                for (int i = 0; i < contacts.size(); i++) {
+                    System.out.println("  " + (i + 1) + ". " + contacts.get(i).getFirstName() + " " + contacts.get(i).getLastName());
+                }
+            });
+        }
+    }
+
+    public void displayPersonsByState() {
+        Map<String, List<Contact>> stateMap = getPersonsByState();
+        
+        if (stateMap.isEmpty()) {
+            System.out.println("No contacts found!");
+        } else {
+            System.out.println("\n=== Persons Grouped by State ===");
+            stateMap.forEach((state, contacts) -> {
+                System.out.println("\nState: " + state);
+                for (int i = 0; i < contacts.size(); i++) {
+                    System.out.println("  " + (i + 1) + ". " + contacts.get(i).getFirstName() + " " + contacts.get(i).getLastName());
+                }
+            });
+        }
+    }
+
+    public Map<String, Long> getCountByCity() {
+        return addressBooks.values().stream()
+            .flatMap(book -> book.getContacts().stream())
+            .collect(Collectors.groupingBy(Contact::getCity, Collectors.counting()));
+    }
+
+    public Map<String, Long> getCountByState() {
+        return addressBooks.values().stream()
+            .flatMap(book -> book.getContacts().stream())
+            .collect(Collectors.groupingBy(Contact::getState, Collectors.counting()));
+    }
+
+    public void displayCountByCity() {
+        Map<String, Long> cityCount = getCountByCity();
+        
+        if (cityCount.isEmpty()) {
+            System.out.println("No contacts found!");
+        } else {
+            System.out.println("\n=== Count of Persons by City ===");
+            cityCount.forEach((city, count) -> 
+                System.out.println(city + ": " + count + " person(s)")
+            );
+        }
+    }
+
+    public void displayCountByState() {
+        Map<String, Long> stateCount = getCountByState();
+        
+        if (stateCount.isEmpty()) {
+            System.out.println("No contacts found!");
+        } else {
+            System.out.println("\n=== Count of Persons by State ===");
+            stateCount.forEach((state, count) -> 
+                System.out.println(state + ": " + count + " person(s)")
+            );
+        }
+    }
+    
+    public void sortContactsByName(String bookName) {
+        AddressBook book = addressBooks.get(bookName);
+        if (book != null) {
+            book.displaySortedByName();
+        } else {
+            System.out.println("Address Book not found!");
+        }
+    }
 }

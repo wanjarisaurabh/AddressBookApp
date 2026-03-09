@@ -1,6 +1,9 @@
 package com.addressbook.app;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class AddressBook {
     private ArrayList<Contact> contacts;
@@ -62,5 +65,25 @@ public class AddressBook {
         }
         System.out.println("Contact not found!");
         return false;
+    }
+
+    public List<Contact> sortByName() {
+        return contacts.stream()
+            .sorted(Comparator.comparing(Contact::getFirstName, String.CASE_INSENSITIVE_ORDER)
+                    .thenComparing(Contact::getLastName, String.CASE_INSENSITIVE_ORDER))
+            .collect(Collectors.toList());
+    }
+
+    public void displaySortedByName() {
+        List<Contact> sortedContacts = sortByName();
+        if (sortedContacts.isEmpty()) {
+            System.out.println("No contacts found!");
+        } else {
+            System.out.println("\nAll Contacts (Sorted by Name):");
+            for (int i = 0; i < sortedContacts.size(); i++) {
+                System.out.println("\n--- Contact " + (i + 1) + " ---");
+                System.out.println(sortedContacts.get(i));
+            }
+        }
     }
 }
