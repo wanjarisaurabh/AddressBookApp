@@ -1,0 +1,170 @@
+package com.addressbook.app;
+
+import java.util.Scanner;
+
+public class AddressBookMain {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        AddressBookManager manager = new AddressBookManager();
+        boolean exit = false;
+
+        System.out.println("Welcome to Address Book System!");
+
+        while (!exit) {
+            System.out.println("\n1. Create New Address Book");
+            System.out.println("2. Select Address Book");
+            System.out.println("3. Display All Address Books");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                    createAddressBook(scanner, manager);
+                    break;
+                case 2:
+                    selectAddressBook(scanner, manager);
+                    break;
+                case 3:
+                    manager.displayAllAddressBooks();
+                    break;
+                case 4:
+                    exit = true;
+                    System.out.println("Exiting Address Book System...");
+                    break;
+                default:
+                    System.out.println("Invalid choice! Please try again.");
+            }
+        }
+
+        scanner.close();
+    }
+
+    private static void createAddressBook(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name: ");
+        String name = scanner.nextLine();
+        manager.addAddressBook(name);
+    }
+
+    private static void selectAddressBook(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name: ");
+        String name = scanner.nextLine();
+
+        if (!manager.hasAddressBook(name)) {
+            System.out.println("Address Book '" + name + "' not found!");
+            return;
+        }
+
+        AddressBook addressBook = manager.getAddressBook(name);
+        manageAddressBook(scanner, addressBook, name);
+    }
+
+    private static void manageAddressBook(Scanner scanner, AddressBook addressBook, String bookName) {
+        boolean back = false;
+
+        while (!back) {
+            System.out.println("\n=== Address Book: " + bookName + " ===");
+            System.out.println("1. Add Contact");
+            System.out.println("2. Edit Contact");
+            System.out.println("3. Delete Contact");
+            System.out.println("4. Display Contacts");
+            System.out.println("5. Back to Main Menu");
+            System.out.print("Enter your choice: ");
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                    addContact(scanner, addressBook);
+                    break;
+                case 2:
+                    editContact(scanner, addressBook);
+                    break;
+                case 3:
+                    deleteContact(scanner, addressBook);
+                    break;
+                case 4:
+                    addressBook.displayContact();
+                    break;
+                case 5:
+                    back = true;
+                    break;
+                default:
+                    System.out.println("Invalid choice! Please try again.");
+            }
+        }
+    }
+
+    private static void addContact(Scanner scanner, AddressBook addressBook) {
+        System.out.println("\nEnter contact details:");
+        System.out.print("First Name: ");
+        String firstName = scanner.nextLine();
+
+        System.out.print("Last Name: ");
+        String lastName = scanner.nextLine();
+
+        System.out.print("Address: ");
+        String address = scanner.nextLine();
+
+        System.out.print("City: ");
+        String city = scanner.nextLine();
+
+        System.out.print("State: ");
+        String state = scanner.nextLine();
+
+        System.out.print("Zip: ");
+        String zip = scanner.nextLine();
+
+        System.out.print("Phone Number: ");
+        String phoneNumber = scanner.nextLine();
+
+        System.out.print("Email: ");
+        String email = scanner.nextLine();
+
+        Contact contact = new Contact(firstName, lastName, address, city, state, zip, phoneNumber, email);
+        addressBook.addContact(contact);
+    }
+
+    private static void editContact(Scanner scanner, AddressBook addressBook) {
+        System.out.println("\nEnter name of contact to edit:");
+        System.out.print("First Name: ");
+        String firstName = scanner.nextLine();
+
+        System.out.print("Last Name: ");
+        String lastName = scanner.nextLine();
+
+        System.out.println("\nEnter updated contact details:");
+        System.out.print("Address: ");
+        String address = scanner.nextLine();
+
+        System.out.print("City: ");
+        String city = scanner.nextLine();
+
+        System.out.print("State: ");
+        String state = scanner.nextLine();
+
+        System.out.print("Zip: ");
+        String zip = scanner.nextLine();
+
+        System.out.print("Phone Number: ");
+        String phoneNumber = scanner.nextLine();
+
+        System.out.print("Email: ");
+        String email = scanner.nextLine();
+
+        Contact updatedContact = new Contact(firstName, lastName, address, city, state, zip, phoneNumber, email);
+        addressBook.editContact(firstName, lastName, updatedContact);
+    }
+
+    private static void deleteContact(Scanner scanner, AddressBook addressBook) {
+        System.out.println("\nEnter name of contact to delete:");
+        System.out.print("First Name: ");
+        String firstName = scanner.nextLine();
+
+        System.out.print("Last Name: ");
+        String lastName = scanner.nextLine();
+
+        addressBook.deleteContact(firstName, lastName);
+    }
+}

@@ -1,95 +1,58 @@
 package com.addressbook.app;
 
- java.util.ArrayList;
-import java.util.Scanner;
-import java.util.*;
-
-
+import java.util.ArrayList;
 
 public class AddressBook {
-    ArrayList<Contact> contactList = new ArrayList<>();
-    Scanner sc = new Scanner(System.in);
+    private ArrayList<Contact> contacts;
 
-    public void addContact() {
-        System.out.println("Enter First Name:");
-        String firstName = sc.nextLine();
+    public AddressBook() {
+        this.contacts = new ArrayList<>();
+    }
 
-        System.out.println("Enter Last Name:");
-        String lastName = sc.nextLine();
-
-        System.out.println("Enter Address:");
-        String address = sc.nextLine();
-
-        System.out.println("Enter City:");
-        String city = sc.nextLine();
-
-        System.out.println("Enter State:");
-        String state = sc.nextLine();
-
-        System.out.println("Enter Zip:");
-        String zip = sc.nextLine();
-
-        System.out.println("Enter Phone Number:");
-        String phone = sc.nextLine();
-
-        System.out.println("Enter Email:");
-        String email = sc.nextLine();
-
-        Contact contact = new Contact(firstName, lastName, address, city, state, zip, phone, email);
-
-        contactList.add(contact);
-
+    public void addContact(Contact contact) {
+        contacts.add(contact);
         System.out.println("Contact added successfully!");
     }
 
-    public void editContact() {
-        System.out.println("Enter the First Name of the contact to edit:");
-        String name = sc.nextLine();
-
-        for (Contact contact : contactList) {
-            if (contact.getFirstName().equalsIgnoreCase(name)) {
-
-                System.out.println("Enter new Address:");
-                contact.setAddress(sc.nextLine());
-
-                System.out.println("Enter new City:");
-                contact.setCity(sc.nextLine());
-
-                System.out.println("Enter new State:");
-                contact.setState(sc.nextLine());
-
-                System.out.println("Enter new Zip:");
-                contact.setZip(sc.nextLine());
-
-                System.out.println("Enter new Phone Number:");
-                contact.setPhoneNumber(sc.nextLine());
-
-                System.out.println("Enter new Email:");
-                contact.setEmail(sc.nextLine());
-
-                System.out.println("Contact updated successfully!");
-                return;
-            }
-        }
-        System.out.println("Contact not found.");
+    public ArrayList<Contact> getContacts() {
+        return contacts;
     }
 
-    public void deleteContact() {
-
-        System.out.println("Enter the First Name of the contact to delete:");
-        String name = sc.nextLine();
-
-        for (int i = 0; i < contactList.size(); i++) {
-
-            if (contactList.get(i).getFirstName().equalsIgnoreCase(name)) {
-
-                contactList.remove(i);
-
-                System.out.println("Contact deleted successfully!");
-                return;
+    public void displayContact() {
+        if (contacts.isEmpty()) {
+            System.out.println("No contacts found!");
+        } else {
+            System.out.println("\nAll Contacts:");
+            for (int i = 0; i < contacts.size(); i++) {
+                System.out.println("\n--- Contact " + (i + 1) + " ---");
+                System.out.println(contacts.get(i));
             }
         }
+    }
 
-        System.out.println("Contact not found.");
+    public boolean editContact(String firstName, String lastName, Contact updatedContact) {
+        for (int i = 0; i < contacts.size(); i++) {
+            Contact contact = contacts.get(i);
+            if (contact.getFirstName().equalsIgnoreCase(firstName) && contact.getLastName().equalsIgnoreCase(lastName)) {
+                contacts.set(i, updatedContact);
+                System.out.println("Contact updated successfully!");
+                return true;
+            }
+        }
+        System.out.println("Contact not found!");
+        return false;
+    }
+
+    public boolean deleteContact(String firstName, String lastName) {
+        for (int i = 0; i < contacts.size(); i++) {
+            Contact contact = contacts.get(i);
+            if (contact.getFirstName().equalsIgnoreCase(firstName) && contact.getLastName().equalsIgnoreCase(lastName)) {
+                contacts.remove(i);
+                System.out.println("Contact deleted successfully!");
+                return true;
+            }
+        }
+        System.out.println("Contact not found!");
+        return false;
     }
 }
