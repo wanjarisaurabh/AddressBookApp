@@ -101,33 +101,6 @@ public class AddressBookManager {
             });
         }
     }
-    
-    public void sortContactsByCity(String bookName) {
-        AddressBook book = addressBooks.get(bookName);
-        if (book != null) {
-            book.displaySortedByCity();
-        } else {
-            System.out.println("Address Book not found!");
-        }
-    }
-
-    public void sortContactsByState(String bookName) {
-        AddressBook book = addressBooks.get(bookName);
-        if (book != null) {
-            book.displaySortedByState();
-        } else {
-            System.out.println("Address Book not found!");
-        }
-    }
-
-    public void sortContactsByZip(String bookName) {
-        AddressBook book = addressBooks.get(bookName);
-        if (book != null) {
-            book.displaySortedByZip();
-        } else {
-            System.out.println("Address Book not found!");
-        }
-    }
 
     public Map<String, Long> getCountByCity() {
         return addressBooks.values().stream()
@@ -166,13 +139,57 @@ public class AddressBookManager {
             );
         }
     }
-    
+
     public void sortContactsByName(String bookName) {
         AddressBook book = addressBooks.get(bookName);
         if (book != null) {
             book.displaySortedByName();
         } else {
             System.out.println("Address Book not found!");
+        }
+    }
+
+    public void sortContactsByCity(String bookName) {
+        AddressBook book = addressBooks.get(bookName);
+        if (book != null) {
+            book.displaySortedByCity();
+        } else {
+            System.out.println("Address Book not found!");
+        }
+    }
+
+    public void sortContactsByState(String bookName) {
+        AddressBook book = addressBooks.get(bookName);
+        if (book != null) {
+            book.displaySortedByState();
+        } else {
+            System.out.println("Address Book not found!");
+        }
+    }
+
+    public void sortContactsByZip(String bookName) {
+        AddressBook book = addressBooks.get(bookName);
+        if (book != null) {
+            book.displaySortedByZip();
+        } else {
+            System.out.println("Address Book not found!");
+        }
+    }
+
+    public void writeToFile(String bookName, String fileName) {
+        AddressBook book = addressBooks.get(bookName);
+        if (book != null) {
+            AddressBookFileIO.writeToFile(fileName, book);
+        } else {
+            System.out.println("Address Book not found!");
+        }
+    }
+
+    public void readFromFile(String bookName, String fileName) {
+        AddressBook book = AddressBookFileIO.readFromFile(fileName);
+        if (book != null && !book.getContacts().isEmpty()) {
+            addressBooks.put(bookName, book);
+            System.out.println("Address Book '" + bookName + "' loaded from file successfully!");
         }
     }
 }
