@@ -86,4 +86,61 @@ public class AddressBook {
             }
         }
     }
+
+    public List<Contact> sortByCity() {
+        return contacts.stream()
+            .sorted(Comparator.comparing(Contact::getCity, String.CASE_INSENSITIVE_ORDER))
+            .collect(Collectors.toList());
+    }
+
+    public void displaySortedByCity() {
+        List<Contact> sortedContacts = sortByCity();
+        if (sortedContacts.isEmpty()) {
+            System.out.println("No contacts found!");
+        } else {
+            System.out.println("\nAll Contacts (Sorted by City):");
+            for (int i = 0; i < sortedContacts.size(); i++) {
+                System.out.println("\n--- Contact " + (i + 1) + " ---");
+                System.out.println(sortedContacts.get(i));
+            }
+        }
+    }
+
+    public List<Contact> sortByState() {
+        return contacts.stream()
+            .sorted(Comparator.comparing(Contact::getState, String.CASE_INSENSITIVE_ORDER))
+            .collect(Collectors.toList());
+    }
+
+    public void displaySortedByState() {
+        List<Contact> sortedContacts = sortByState();
+        if (sortedContacts.isEmpty()) {
+            System.out.println("No contacts found!");
+        } else {
+            System.out.println("\nAll Contacts (Sorted by State):");
+            for (int i = 0; i < sortedContacts.size(); i++) {
+                System.out.println("\n--- Contact " + (i + 1) + " ---");
+                System.out.println(sortedContacts.get(i));
+            }
+        }
+    }
+
+    public List<Contact> sortByZip() {
+        return contacts.stream()
+            .sorted(Comparator.comparing(Contact::getZip, String.CASE_INSENSITIVE_ORDER))
+            .collect(Collectors.toList());
+    }
+
+    public void displaySortedByZip() {
+        List<Contact> sortedContacts = sortByZip();
+        if (sortedContacts.isEmpty()) {
+            System.out.println("No contacts found!");
+        } else {
+            System.out.println("\nAll Contacts (Sorted by Zip):");
+            for (int i = 0; i < sortedContacts.size(); i++) {
+                System.out.println("\n--- Contact " + (i + 1) + " ---");
+                System.out.println(sortedContacts.get(i));
+            }
+        }
+    }
 }

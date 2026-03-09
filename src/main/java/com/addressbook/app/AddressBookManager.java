@@ -101,6 +101,33 @@ public class AddressBookManager {
             });
         }
     }
+    
+    public void sortContactsByCity(String bookName) {
+        AddressBook book = addressBooks.get(bookName);
+        if (book != null) {
+            book.displaySortedByCity();
+        } else {
+            System.out.println("Address Book not found!");
+        }
+    }
+
+    public void sortContactsByState(String bookName) {
+        AddressBook book = addressBooks.get(bookName);
+        if (book != null) {
+            book.displaySortedByState();
+        } else {
+            System.out.println("Address Book not found!");
+        }
+    }
+
+    public void sortContactsByZip(String bookName) {
+        AddressBook book = addressBooks.get(bookName);
+        if (book != null) {
+            book.displaySortedByZip();
+        } else {
+            System.out.println("Address Book not found!");
+        }
+    }
 
     public Map<String, Long> getCountByCity() {
         return addressBooks.values().stream()
