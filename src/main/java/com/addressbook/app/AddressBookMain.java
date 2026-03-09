@@ -31,7 +31,8 @@ public class AddressBookMain {
             System.out.println("17. Read Address Book from CSV");
             System.out.println("18. Write Address Book to JSON");
             System.out.println("19. Read Address Book from JSON");
-            System.out.println("20. Exit");
+            System.out.println("20. Load Address Book from Database");
+            System.out.println("21. Exit");
             System.out.print("Enter your choice: ");
             int choice = scanner.nextInt();
             scanner.nextLine();
@@ -95,6 +96,9 @@ public class AddressBookMain {
                     readFromJSON(scanner, manager);
                     break;
                 case 20:
+                    loadFromDatabase(scanner, manager);
+                    break;
+                case 21:
                     exit = true;
                     System.out.println("Exiting Address Book System...");
                     break;
@@ -388,5 +392,12 @@ public class AddressBookMain {
         String fileName = scanner.nextLine();
 
         manager.readFromJSON(bookName, fileName);
+    }
+
+    private static void loadFromDatabase(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name to create/overwrite: ");
+        String bookName = scanner.nextLine();
+
+        manager.loadFromDatabase(bookName);
     }
 }
