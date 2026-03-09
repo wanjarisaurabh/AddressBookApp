@@ -10,8 +10,16 @@ public class AddressBook {
     }
 
     public void addContact(Contact contact) {
-        contacts.add(contact);
-        System.out.println("Contact added successfully!");
+        boolean isDuplicate = contacts.stream()
+            .anyMatch(c -> c.equals(contact));
+        
+        if (isDuplicate) {
+            System.out.println("Duplicate contact! A person with name '" + 
+                contact.getFirstName() + " " + contact.getLastName() + "' already exists.");
+        } else {
+            contacts.add(contact);
+            System.out.println("Contact added successfully!");
+        }
     }
 
     public ArrayList<Contact> getContacts() {
