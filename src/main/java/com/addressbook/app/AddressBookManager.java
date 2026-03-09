@@ -1,7 +1,9 @@
 package com.addressbook.app;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class AddressBookManager {
     private Map<String, AddressBook> addressBooks;
@@ -40,5 +42,19 @@ public class AddressBookManager {
 
     public boolean hasAddressBook(String name) {
         return addressBooks.containsKey(name);
+    }
+
+    public List<Contact> searchByCity(String city) {
+        return addressBooks.values().stream()
+            .flatMap(book -> book.getContacts().stream())
+            .filter(contact -> contact.getCity().equalsIgnoreCase(city))
+            .collect(Collectors.toList());
+    }
+
+    public List<Contact> searchByState(String state) {
+        return addressBooks.values().stream()
+            .flatMap(book -> book.getContacts().stream())
+            .filter(contact -> contact.getState().equalsIgnoreCase(state))
+            .collect(Collectors.toList());
     }
 }

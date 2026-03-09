@@ -1,5 +1,6 @@
 package com.addressbook.app;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class AddressBookMain {
@@ -14,7 +15,9 @@ public class AddressBookMain {
             System.out.println("\n1. Create New Address Book");
             System.out.println("2. Select Address Book");
             System.out.println("3. Display All Address Books");
-            System.out.println("4. Exit");
+            System.out.println("4. Search Person by City");
+            System.out.println("5. Search Person by State");
+            System.out.println("6. Exit");
             System.out.print("Enter your choice: ");
             int choice = scanner.nextInt();
             scanner.nextLine();
@@ -30,6 +33,12 @@ public class AddressBookMain {
                     manager.displayAllAddressBooks();
                     break;
                 case 4:
+                    searchByCity(scanner, manager);
+                    break;
+                case 5:
+                    searchByState(scanner, manager);
+                    break;
+                case 6:
                     exit = true;
                     System.out.println("Exiting Address Book System...");
                     break;
@@ -166,5 +175,39 @@ public class AddressBookMain {
         String lastName = scanner.nextLine();
 
         addressBook.deleteContact(firstName, lastName);
+    }
+
+    private static void searchByCity(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter City: ");
+        String city = scanner.nextLine();
+
+        List<Contact> results = manager.searchByCity(city);
+        
+        if (results.isEmpty()) {
+            System.out.println("No contacts found in city: " + city);
+        } else {
+            System.out.println("\nContacts found in " + city + ":");
+            for (int i = 0; i < results.size(); i++) {
+                System.out.println("\n--- Contact " + (i + 1) + " ---");
+                System.out.println(results.get(i));
+            }
+        }
+    }
+
+    private static void searchByState(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter State: ");
+        String state = scanner.nextLine();
+
+        List<Contact> results = manager.searchByState(state);
+        
+        if (results.isEmpty()) {
+            System.out.println("No contacts found in state: " + state);
+        } else {
+            System.out.println("\nContacts found in " + state + ":");
+            for (int i = 0; i < results.size(); i++) {
+                System.out.println("\n--- Contact " + (i + 1) + " ---");
+                System.out.println(results.get(i));
+            }
+        }
     }
 }
