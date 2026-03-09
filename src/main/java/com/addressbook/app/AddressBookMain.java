@@ -17,7 +17,21 @@ public class AddressBookMain {
             System.out.println("3. Display All Address Books");
             System.out.println("4. Search Person by City");
             System.out.println("5. Search Person by State");
-            System.out.println("6. Exit");
+            System.out.println("6. View Persons by City");
+            System.out.println("7. View Persons by State");
+            System.out.println("8. Count Contacts by City");
+            System.out.println("9. Count Contacts by State");
+            System.out.println("10. Sort Contacts by Name");
+            System.out.println("11. Sort Contacts by City");
+            System.out.println("12. Sort Contacts by State");
+            System.out.println("13. Sort Contacts by Zip");
+            System.out.println("14. Write Address Book to File");
+            System.out.println("15. Read Address Book from File");
+            System.out.println("16. Write Address Book to CSV");
+            System.out.println("17. Read Address Book from CSV");
+            System.out.println("18. Write Address Book to JSON");
+            System.out.println("19. Read Address Book from JSON");
+            System.out.println("20. Exit");
             System.out.print("Enter your choice: ");
             int choice = scanner.nextInt();
             scanner.nextLine();
@@ -39,6 +53,48 @@ public class AddressBookMain {
                     searchByState(scanner, manager);
                     break;
                 case 6:
+                    manager.displayPersonsByCity();
+                    break;
+                case 7:
+                    manager.displayPersonsByState();
+                    break;
+                case 8:
+                    manager.displayCountByCity();
+                    break;
+                case 9:
+                    manager.displayCountByState();
+                    break;
+                case 10:
+                    sortByName(scanner, manager);
+                    break;
+                case 11:
+                    sortByCity(scanner, manager);
+                    break;
+                case 12:
+                    sortByState(scanner, manager);
+                    break;
+                case 13:
+                    sortByZip(scanner, manager);
+                    break;
+                case 14:
+                    writeToFile(scanner, manager);
+                    break;
+                case 15:
+                    readFromFile(scanner, manager);
+                    break;
+                case 16:
+                    writeToCSV(scanner, manager);
+                    break;
+                case 17:
+                    readFromCSV(scanner, manager);
+                    break;
+                case 18:
+                    writeToJSON(scanner, manager);
+                    break;
+                case 19:
+                    readFromJSON(scanner, manager);
+                    break;
+                case 20:
                     exit = true;
                     System.out.println("Exiting Address Book System...");
                     break;
@@ -209,5 +265,128 @@ public class AddressBookMain {
                 System.out.println(results.get(i));
             }
         }
+    }
+
+    private static void sortByName(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name: ");
+        String bookName = scanner.nextLine();
+
+        if (!manager.hasAddressBook(bookName)) {
+            System.out.println("Address Book '" + bookName + "' does not exist!");
+            return;
+        }
+
+        manager.sortContactsByName(bookName);
+    }
+
+    private static void sortByCity(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name: ");
+        String bookName = scanner.nextLine();
+
+        if (!manager.hasAddressBook(bookName)) {
+            System.out.println("Address Book '" + bookName + "' does not exist!");
+            return;
+        }
+
+        manager.sortContactsByCity(bookName);
+    }
+
+    private static void sortByState(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name: ");
+        String bookName = scanner.nextLine();
+
+        if (!manager.hasAddressBook(bookName)) {
+            System.out.println("Address Book '" + bookName + "' does not exist!");
+            return;
+        }
+
+        manager.sortContactsByState(bookName);
+    }
+
+    private static void sortByZip(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name: ");
+        String bookName = scanner.nextLine();
+
+        if (!manager.hasAddressBook(bookName)) {
+            System.out.println("Address Book '" + bookName + "' does not exist!");
+            return;
+        }
+
+        manager.sortContactsByZip(bookName);
+    }
+
+    private static void writeToFile(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name: ");
+        String bookName = scanner.nextLine();
+
+        if (!manager.hasAddressBook(bookName)) {
+            System.out.println("Address Book '" + bookName + "' does not exist!");
+            return;
+        }
+
+        System.out.print("Enter File Name: ");
+        String fileName = scanner.nextLine();
+
+        manager.writeToFile(bookName, fileName);
+    }
+
+    private static void readFromFile(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name to create/overwrite: ");
+        String bookName = scanner.nextLine();
+
+        System.out.print("Enter File Name: ");
+        String fileName = scanner.nextLine();
+
+        manager.readFromFile(bookName, fileName);
+    }
+
+    private static void writeToCSV(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name: ");
+        String bookName = scanner.nextLine();
+
+        if (!manager.hasAddressBook(bookName)) {
+            System.out.println("Address Book '" + bookName + "' does not exist!");
+            return;
+        }
+
+        System.out.print("Enter CSV File Name: ");
+        String fileName = scanner.nextLine();
+
+        manager.writeToCSV(bookName, fileName);
+    }
+
+    private static void readFromCSV(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name to create/overwrite: ");
+        String bookName = scanner.nextLine();
+
+        System.out.print("Enter CSV File Name: ");
+        String fileName = scanner.nextLine();
+
+        manager.readFromCSV(bookName, fileName);
+    }
+
+    private static void writeToJSON(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name: ");
+        String bookName = scanner.nextLine();
+
+        if (!manager.hasAddressBook(bookName)) {
+            System.out.println("Address Book '" + bookName + "' does not exist!");
+            return;
+        }
+
+        System.out.print("Enter JSON File Name: ");
+        String fileName = scanner.nextLine();
+
+        manager.writeToJSON(bookName, fileName);
+    }
+
+    private static void readFromJSON(Scanner scanner, AddressBookManager manager) {
+        System.out.print("\nEnter Address Book Name to create/overwrite: ");
+        String bookName = scanner.nextLine();
+
+        System.out.print("Enter JSON File Name: ");
+        String fileName = scanner.nextLine();
+
+        manager.readFromJSON(bookName, fileName);
     }
 }
